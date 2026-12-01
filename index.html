@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My journey to America </title>
+<meta name="color-scheme" content="dark light" />
+
+<style>
+  :root{ --bg:#0b1020; --fg:#eaf2ff; --muted:#cbd6ea; --accent:#7cc7ff; }
+  html,body{
+    margin:0;height:100%;background:var(--bg);color:var(--fg);
+    /*change the font */
+    font:18px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,serif; overflow-x:hidden 
+  }
+ 
+
+  /* Intro/Outro fades */
+  #pageFade, #endFade{
+    position:fixed; inset:0; background:#000; z-index:9999; opacity:1; pointer-events:none;
+    transition:opacity 900ms ease;
+  }
+  #pageFade.hide{ opacity:0; }
+  #endFade{ opacity:0; }
+  #endFade.show{ opacity:1; }
+
+  .hud{position:fixed; inset:1rem 1rem auto auto; z-index:10; display:flex; gap:.5rem}
+  .btn{
+    border:1px solid rgba(127,199,255,.35);
+    background:rgba(11,16,32,.55); color:var(--fg);
+    padding:.5rem .75rem; border-radius:.65rem; cursor:pointer;
+    font-family:"Spectral", serif; font-size:.95rem
+  }
+  .btn:focus-visible{outline:2px dashed var(--accent); outline-offset:2px}
+
+  .scene{position:relative; min-height:100vh; display:grid; place-items:center; overflow:hidden}
+  .video-wrap{position:absolute; inset:0; z-index:0; overflow:hidden}
+  .video-wrap video{
+    position:absolute; min-width:100%; min-height:100%; width:auto; height:auto; top:50%; left:50%;
+    transform:translate(-50%,-50%) scale(1.04);
+    object-fit:cover; filter:brightness(.82) saturate(1.06);
+    opacity:0; transition: opacity 900ms ease, transform 2000ms ease;
+    will-change:opacity, transform;
+  }
+  .scene.active .video-wrap video{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+  .scrim{position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.58)); z-index:1}
+
+  .panel{
+    position:relative; z-index:2; max-width:72ch; text-align:center;
+    background:rgba(11,16,32,.50); border:1px solid rgba(127,199,255,.22);
+    border-radius:14px; padding:1.1rem 1.3rem; margin:9vh 1rem;
+    transform:translateY(16px); opacity:0; transition:opacity 700ms ease, transform 700ms ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  }
+  .panel.show{opacity:1; transform:none}
+
+  /* Smaller, balanced headings */
+  .panel h1, .panel h2{
+    margin:.15rem 0 .5rem;
+    line-height:1.08;
+    font-family:"Cinzel","Spectral",serif;
+    font-weight:700; letter-spacing:.015em;
+    font-size: clamp(1.6rem, 4.2vw, 3.2rem);
+  }
+
+  /* Slightly reduced lead size */
+  .lead{
+    color:var(--muted);
+    font-family:"Spectral",serif; font-weight:500;
+    font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+    line-height:1.35; margin:0 auto;
+  }
+
+  /* One sentence per line (JS wraps in .line) */
+  .lead .line{ display:block; margin:.12em 0; white-space:pre-wrap; }
+
+  .hint{color:#cfe6ff; font-size: clamp(.95rem, 1.6vw, 1.1rem); opacity:.9; margin-top:.6rem}
+
+  /* Progress dots */
+  .dots{position:fixed; left:1rem; top:50%; transform:translateY(-50%); z-index:10; display:grid; gap:.5rem}
+  .dot{width:.7rem; height:.7rem; border-radius:50%; border:1px solid rgba(127,199,255,.6); background:transparent; cursor:pointer}
+  .dot.active{background:var(--accent); box-shadow:0 0 0 3px rgba(124,199,255,.25)}
+</style>
+</head>
+<body>
+
+<div id="pageFade" aria-hidden="true"></div>
+<div id="endFade" aria-hidden="true"></div>
+
+<div class="hud" role="region" aria-label="Controls">
+  <button class="btn" id="muteBtn" aria-pressed="true">🔇 Muted</button>
+  <button class="btn" id="pauseAllBtn">⏸ Pause All</button>
+</div>
+
+<div class="dots" id="dots" aria-label="Scene navigation"></div>
+
+<!-- Scenes -->
+<section class="scene" id="scene-1" aria-label="A Question in Class">
+  <div class="video-wrap" aria-hidden="true">
+    <!--Put the first scene.mp4-->
+    <video class="story-video" src="scene1.mp4" poster="poster1.PNG" autoplay muted playsinline preload="metadata" loop></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+     <!--Put name of the chapter-->
+    <h1> A question in Class </h1>
+     <!--Put text of the story-->
+    <p class="lead">One day in class, my professor asked a question that made me think about my past. I remembered my journey to America and how my life changed when I arrived at the age of 21.</p>
+    <div class="hint">
+  Click Muted to turn on sound and hear my story.
+  Scroll ↓ to continue.
+</div>
+  </div>
+</section>
+
+<section class="scene" id="scene-2" aria-label="America">
+  <div class="video-wrap" aria-hidden="true">
+     <!--Put the second scene.mp4-->
+    <video class="story-video" src="scene2.mp4" poster="poster2.PNG" autoplay muted playsinline preload="metadata" loop></video>
+    <video class="suitcase-3d" src="3suitcase.mp4" muted playsinline loop autoplay aria-label="Three rotating 3D suitcases"></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+     <!--Put name of the chapter-->
+    <h2> Coming to America </h2>
+      <!--Put text of the story-->
+    <p class="lead">I came to America at the age of 21 with my husband and our one-year-old child. We had three suitcases and $10,000. We had no family, no job, and no home. We had to start a new life.</p>
+  </div>
+</section>
+
+<section class="scene" id="scene-3" aria-label="Starting from Zero">  <div class="video-wrap" aria-hidden="true">
+     <!--Put scene 3 here-->
+    <video class="story-video" src="scene3.mp4" poster="poster3.PNG" autoplay muted playsinline preload="metadata" loop></video>
+</div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+     <!--Put name of the chapter-->
+    <h2>Starting From Zero </h2>
+     <!--Put the text here-->
+    <p class="lead">When we arrived in America, everything was new and difficult. We had no family to help us, no jobs, and no home of our own. I was scared, but I knew I had to stay strong for my family.</p>
+  </div>
+</section>
+<section class="scene" id="scene-4" aria-label="A Difficult Beginning">
+  <div class="video-wrap" aria-hidden="true">
+    <video class="story-video" src="scene5 (2).mp4" poster="poster4.PNG" autoplay muted playsinline loop></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+    <h2>A Difficult Beginning</h2>
+    <p class="lead">Starting a new life in America was not easy. We had to find a place to live and look for jobs. Every day was a challenge. I was taking care of my baby while trying to build a better future for my family.</p>
+  </div>
+</section>
+<section class="scene" id="scene-5" aria-label="My First Step Towards Education">
+  <div class="video-wrap" aria-hidden="true">
+    <video class="story-video" src="scene5 .mp4" poster=poster5.PNG y muted playsinline loop></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+    <h2>My First Step Towards Education</h2>
+    <p class="lead">Three months after arriving in America, I decided to go back to college. I could not start college yet, so I decided to learn English first.</p>
+  </div>
+</section>
+
+<section class="scene" id="scene-6" aria-label="My Difficult Decision">
+  <div class="video-wrap" aria-hidden="true">
+    <video class="story-video" src="scene6.mp4" poster="poster6.PNG" y muted playsinline loop></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+    <h2>My Difficult Decision</h2>
+    <p class="lead">I wanted to continue my education, but I also needed to take care of my family. I had to make a difficult decision. Should I continue my education or focus on my family for now?</p>
+  </div>
+</section>
+
+
+<section class="scene" id="scene-7" aria-label="Following My Dreams">
+  <div class="video-wrap" aria-hidden="true">
+    <video class="story-video" src="scene7.mp4" poster="poster7.PNG" autoplay muted playsinline loop></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+    <h2>Following My Dreams</h2>
+    <p class="lead">I decided to continue my education while taking care of my family. It was not easy, but I worked hard every day. I never gave up on my dreams.</p>
+  </div>
+</section>
+
+<section class="scene" id="scene-8" aria-label="A Different Path">
+  <div class="video-wrap" aria-hidden="true">
+    <video class="story-video" src="scene8.mp4" poster="poster8.PNG" autoplay muted playsinline loop></video>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="panel">
+    <h2>A Different Path</h2>
+    <p class="lead">I never gave up on my education. Even though balancing my family and school was challenging, I learned how to manage both. I stayed strong, worked hard, and continued following my dreams. I believe that with patience and determination, anything is possible.</p>
+  </div>
+</section>
+<script>
+/* ======= Video orchestration + transitions (unchanged) ======= */
+const scenes = Array.from(document.querySelectorAll('.scene'));
+const videos = scenes.map(s => s.querySelector('video'));
+const panels = scenes.map(s => s.querySelector('.panel'));
+const dotsWrap = document.getElementById('dots');
+const muteBtn = document.getElementById('muteBtn');
+const pauseAllBtn = document.getElementById('pauseAllBtn');
+const pageFade = document.getElementById('pageFade');
+const endFade = document.getElementById('endFade');
+
+let muted = true, globallyPaused = false;
+const narrations = [
+  new Audio("audio/voice1.mp3"),
+  new Audio("audio/voice2.mp3"),
+  new Audio("audio/voice3.mp3"),
+  new Audio("audio/voice4.mp3"),
+  new Audio("audio/voice5.mp3"),
+  new Audio("audio/voice6.mp3"),
+  new Audio("audio/voice7.mp3"),
+  new Audio("audio/voice8.mp3")
+]
+
+const ambientSounds = [
+  new Audio("audio/freesound_community-030264_classroom-ambience-69656 (1).mp3"),
+  new Audio("audio/gustavorezende-airport-call-157168.mp3"),
+  new Audio("audio/ambient3.mp3"),
+  new Audio("audio/storegraphic-traffic-in-city-309236.mp3"),
+  new Audio("audio/leberch-soft-piano-soft-piano-music-603947.mp3"),
+  new Audio("audio/ambient6.mp3"),
+  new Audio("audio/ambient7.mp3"),
+  new Audio("audio/leberch-soft-piano-soft-piano-music-603947.mp3")
+];
+
+
+
+ambientSounds.forEach(audio => {
+  audio.loop = true;
+  audio.volume = 0;
+});
+
+const cue = new Audio("audio/cue.mp3");
+cue.volume = 0.25;
+/* Dots */
+scenes.forEach((sec, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot';
+  b.title = sec.getAttribute('aria-label') || `Scene ${i+1}`;
+  b.addEventListener('click', () => sec.scrollIntoView({ behavior:'smooth' }));
+  dotsWrap.appendChild(b);
+});
+function setDot(i, active){
+  const dots = dotsWrap.children;
+  for (let k=0;k<dots.length;k++) dots[k].classList.toggle('active', k===i && active);
+}
+
+/* Intro */
+window.addEventListener('load', () => {
+  requestAnimationFrame(() => {
+    pageFade.classList.add('hide');
+    activateScene(0);
+    panels[0]?.classList.add('show');
+    setDot(0, true);
+    splitLeadSentences();
+  });
+});
+
+/* Helpers */
+function isInView(el, minRatio=0.3){
+  const r = el.getBoundingClientRect();
+  const vpH = window.innerHeight || document.documentElement.clientHeight;
+  const top = Math.max(0, r.top);
+  const bottom = Math.min(vpH, r.bottom);
+  const visible = Math.max(0, bottom - top);
+  const ratio = visible / Math.min(vpH, r.height);
+  return ratio >= minRatio;
+}
+function activateScene(i){ scenes.forEach((s, k) => s.classList.toggle('active', k===i)); }
+async function playIfPossible(v){ if (!globallyPaused) { try { await v.play(); } catch {} } }
+
+/* Observers */
+if ('IntersectionObserver' in window) {
+  const sceneIO = new IntersectionObserver(entries => {
+    entries.forEach(async e => {
+      const i = scenes.indexOf(e.target);
+      const v = videos[i];
+      if (e.isIntersecting && e.intersectionRatio >= 0.3) {
+        activateScene(i); v.muted = muted; await playIfPossible(v); setDot(i, true);
+      } else { v.pause(); v.currentTime = Math.max(0, v.currentTime - 0.2); setDot(i, false); }
+    });
+  }, { threshold: [0, 0.3, 1] });
+  scenes.forEach(s => sceneIO.observe(s));
+
+  const panelIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= 0.3) e.target.classList.add('show'); });
+  }, { threshold: [0, 0.3, 1] });
+  panels.forEach(p => panelIO.observe(p));
+} else {
+  const onScroll = () => {
+    scenes.forEach((s, i) => {
+      const inView = isInView(s, 0.3);
+      const v = videos[i];
+      s.classList.toggle('active', inView);
+      if (inView) { v.muted = muted; playIfPossible(v); setDot(i,true); panels[i]?.classList.add('show'); }
+      else { v.pause(); setDot(i,false); }
+    });
+  };
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+}
+
+/* Scene 3 end fade */
+const scene3 = document.getElementById('scene-3');
+const video3 = scene3.querySelector('video');
+video3.addEventListener('ended', () => {
+  videos.forEach(v => v.pause());
+  endFade.classList.add('show');
+  setTimeout(() => endFade.classList.remove('show'), 5000);
+});
+
+/* Mobile kick */
+['click','touchstart','keydown'].forEach(evt => {
+  window.addEventListener(evt, async () => {
+    const i = scenes.findIndex(s => isInView(s, 0.3));
+    const v = videos[Math.max(0,i)];
+    if (v && v.paused && !globallyPaused) { v.muted = muted; try { await v.play(); } catch {} }
+  }, { once:true, passive:true });
+});
+
+/* HUD */
+muteBtn.addEventListener('click', async () => {
+  muted = !muted;
+  muteBtn.textContent = muted ? '🔇 Muted' : '🔊 Sound On';
+  muteBtn.setAttribute('aria-pressed', String(!muted));
+  videos.forEach(v => v.muted = muted);
+  if (!muted) {
+    const i = scenes.findIndex(s => isInView(s, 0.3));
+    const v = videos[Math.max(0,i)];
+    if (v && v.paused && !globallyPaused) { try { await v.play(); } catch {} }
+  }
+});
+pauseAllBtn.addEventListener('click', async () => {
+  globallyPaused = !globallyPaused;
+  pauseAllBtn.textContent = globallyPaused ? '▶️ Resume' : '⏸ Pause All';
+  if (globallyPaused) videos.forEach(v => v.pause());
+  else {
+    const i = scenes.findIndex(s => isInView(s, 0.3));
+    const v = videos[Math.max(0,i)];
+    if (v) { try { await v.play(); } catch {} }
+  }
+});
+
+/* Sentence-per-line */
+function splitLeadSentences(){
+  const leads = document.querySelectorAll('.panel .lead');
+  leads.forEach(p => {
+    if (p.dataset.split === '1') return;
+    const text = p.textContent.trim();
+    const parts = text.replace(/\s+/g,' ').match(/[^.!?]+[.!?…]?/g);
+    if (!parts) return;
+    p.textContent = '';
+    parts.forEach(seg => {
+      const t = seg.trim(); if (!t) return;
+      const span = document.createElement('span');
+      span.className = 'line'; span.textContent = t; p.appendChild(span);
+    });
+    p.dataset.split = '1';
+  });
+}
+ function playNarration() {
+  const i = scenes.findIndex(s => s.classList.contains('active'));
+
+  narrations.forEach((audio, index) => {
+    if (index === i && !muted && !globallyPaused) {
+      if (audio.paused && !audio.ended) {
+        audio.play().catch(console.error);
+      }
+    } else {
+      audio.pause();
+      if (index !== i) audio.currentTime = 0;
+    }
+  });
+}
+
+setInterval(playNarration, 200);
+let cuePlayed = false;
+
+function playBackground() {
+  const i = scenes.findIndex(s => s.classList.contains('active'));
+
+  ambientSounds.forEach((audio, index) => {
+    if (muted || globallyPaused) {
+      audio.pause();
+      audio.volume = 0;
+      return;
+    }
+
+    const target = index === i ? 0.15 : 0;
+
+    if (index === i && audio.paused) {
+      audio.play().catch(console.error);
+    }
+
+    audio.volume += (target - audio.volume) * 0.1;
+
+    if (index !== i && audio.volume < 0.005) {
+      audio.pause();
+      audio.volume = 0;
+    }
+  });
+
+  if (muted || globallyPaused) {
+    cue.pause();
+  } else if (i === 4 && !cuePlayed) {
+    cuePlayed = true;
+    cue.play().catch(console.error);
+  } else if (i !== 4) {
+    cue.pause();
+  }
+}
+
+setInterval(playBackground, 50);
+</script>
+
+
+</body>
+</html>
